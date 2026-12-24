@@ -24,6 +24,12 @@ jobs:
       - name: Run UI and API tests
         run: mvn -B test -Dheadless=true
 
+      - name: Show failed tests on the run page
+        if: failure()
+        run: |
+          grep -h -A1 -E "^[^ ]+ -- .*<<< (FAILURE|ERROR)!" target/surefire-reports/*.txt \
+            | grep -v "^--$" | paste -d " " - - | sed "s/^/::error::/"
+
       - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v7
