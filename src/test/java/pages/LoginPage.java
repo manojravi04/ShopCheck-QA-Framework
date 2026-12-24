@@ -2,6 +2,7 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import utils.WaitUtils;
 
 public class LoginPage {
     private WebDriver driver;
@@ -16,16 +17,16 @@ public class LoginPage {
     }
 
     public void enterUsername(String username) {
-        driver.findElement(usernameInput).sendKeys(username);
+        WaitUtils.waitForElementVisible(driver, usernameInput).sendKeys(username);
     }
 
     public void enterPassword(String password) {
-        driver.findElement(passwordInput).sendKeys(password);
+        WaitUtils.waitForElementVisible(driver, passwordInput).sendKeys(password);
     }
 
-   public void clickLogin() {
-    utils.WaitUtils.waitForElementClickable(driver, loginButton).click();
-}
+    public void clickLogin() {
+        WaitUtils.waitForElementClickable(driver, loginButton).click();
+    }
 
     public void login(String username, String password) {
         enterUsername(username);
@@ -34,6 +35,6 @@ public class LoginPage {
     }
 
     public String getErrorMessage() {
-        return driver.findElement(errorMessage).getText();
+        return WaitUtils.waitForElementVisible(driver, errorMessage).getText();
     }
 }

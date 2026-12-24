@@ -2,6 +2,7 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import utils.WaitUtils;
 
 public class CheckoutPage {
     private WebDriver driver;
@@ -19,29 +20,31 @@ public class CheckoutPage {
     }
 
     public void enterCheckoutInfo(String firstName, String lastName, String postalCode) {
-        driver.findElement(firstNameInput).clear();
-        driver.findElement(firstNameInput).sendKeys(firstName);
+        WaitUtils.waitForElementVisible(driver, firstNameInput).clear();
+        WaitUtils.waitForElementVisible(driver, firstNameInput).sendKeys(firstName);
 
-        driver.findElement(lastNameInput).clear();
-        driver.findElement(lastNameInput).sendKeys(lastName);
+        WaitUtils.waitForElementVisible(driver, lastNameInput).clear();
+        WaitUtils.waitForElementVisible(driver, lastNameInput).sendKeys(lastName);
 
-        driver.findElement(postalCodeInput).clear();
-        driver.findElement(postalCodeInput).sendKeys(postalCode);
+        WaitUtils.waitForElementVisible(driver, postalCodeInput).clear();
+        WaitUtils.waitForElementVisible(driver, postalCodeInput).sendKeys(postalCode);
     }
 
     public void clickContinue() {
-        driver.findElement(continueButton).click();
+        WaitUtils.waitForElementClickable(driver, continueButton).click();
     }
 
     public String getCheckoutOverviewTitle() {
-        return driver.findElement(checkoutOverviewTitle).getText();
+        // The previous step has a title too, so wait for the overview's own button.
+        WaitUtils.waitForElementVisible(driver, finishButton);
+        return WaitUtils.waitForElementVisible(driver, checkoutOverviewTitle).getText();
     }
 
     public void clickFinish() {
-        driver.findElement(finishButton).click();
+        WaitUtils.waitForElementClickable(driver, finishButton).click();
     }
 
     public String getConfirmationMessage() {
-        return driver.findElement(confirmationMessage).getText();
+        return WaitUtils.waitForElementVisible(driver, confirmationMessage).getText();
     }
 }

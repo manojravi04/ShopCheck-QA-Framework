@@ -2,6 +2,7 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import utils.WaitUtils;
 
 public class CartPage {
     private WebDriver driver;
@@ -13,21 +14,23 @@ public class CartPage {
 
     public CartPage(WebDriver driver) {
         this.driver = driver;
+        // The title element exists on every page, so wait for something only this page has.
+        WaitUtils.waitForElementVisible(driver, checkoutButton);
     }
 
     public String getCartTitle() {
-        return driver.findElement(cartTitle).getText();
+        return WaitUtils.waitForElementVisible(driver, cartTitle).getText();
     }
 
     public String getItemName() {
-        return driver.findElement(backpackItem).getText();
+        return WaitUtils.waitForElementVisible(driver, backpackItem).getText();
     }
 
     public void removeItem() {
-        driver.findElement(removeButton).click();
+        WaitUtils.waitForElementClickable(driver, removeButton).click();
     }
 
     public void clickCheckout() {
-        driver.findElement(checkoutButton).click();
+        WaitUtils.waitForElementClickable(driver, checkoutButton).click();
     }
 }

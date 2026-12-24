@@ -11,7 +11,6 @@ import utils.ConfigReader;
 import utils.ExtentManager;
 import utils.ScreenshotUtil;
 import java.lang.reflect.Method;
-import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -48,8 +47,6 @@ public class BaseTest {
         options.addArguments("--start-maximized");
 
         driver = new ChromeDriver(options);
-
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
         driver.get(ConfigReader.get("baseUrl"));
     }
