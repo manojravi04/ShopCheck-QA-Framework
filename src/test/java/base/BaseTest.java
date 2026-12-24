@@ -31,6 +31,10 @@ public class BaseTest {
         options.addArguments("--remote-allow-origins=*");
         options.addArguments("--start-maximized");
 
+        if (Boolean.parseBoolean(ConfigReader.get("headless"))) {
+            options.addArguments("--headless=new", "--window-size=1920,1080");
+        }
+
         driver = new ChromeDriver(options);
 
         driver.get(ConfigReader.get("baseUrl"));

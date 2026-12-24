@@ -18,6 +18,7 @@ public class ConfigReader {
     }
 
     public static String get(String key) {
-        return properties.getProperty(key);
+        // -Dkey=value on the command line overrides the file, e.g. -Dheadless=true in CI.
+        return System.getProperty(key, properties.getProperty(key));
     }
 }
