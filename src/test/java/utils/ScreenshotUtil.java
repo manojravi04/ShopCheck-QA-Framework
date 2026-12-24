@@ -13,15 +13,18 @@ import java.time.format.DateTimeFormatter;
 
 public class ScreenshotUtil {
 
+    // Returned paths are relative to this folder because the HTML report links to them from there.
+    private static final String REPORT_DIR = "test-output";
+
     public static String captureScreenshot(WebDriver driver, String testName) {
         String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
         String screenshotPath = "screenshots/" + testName + "_" + timestamp + ".png";
 
         try {
-            Files.createDirectories(Paths.get("screenshots"));
+            Files.createDirectories(Paths.get(REPORT_DIR, "screenshots"));
 
             File sourceFile = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
-            File destinationFile = new File(screenshotPath);
+            File destinationFile = new File(REPORT_DIR, screenshotPath);
 
             Files.copy(sourceFile.toPath(), destinationFile.toPath());
 

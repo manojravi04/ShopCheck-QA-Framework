@@ -1,16 +1,12 @@
 package base;
 
-import com.aventstack.extentreports.ExtentReports;
-import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.testng.ITestResult;
-import org.testng.annotations.*;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 import utils.ConfigReader;
-import utils.ExtentManager;
-import utils.ScreenshotUtil;
-import java.lang.reflect.Method;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -18,19 +14,8 @@ public class BaseTest {
 
     protected WebDriver driver;
 
-    protected static ExtentReports extent;
-
-    protected ExtentTest test;
-
-    @BeforeSuite
-    public void setupReport() {
-        extent = ExtentManager.getInstance();
-    }
-
     @BeforeMethod
-    public void setUp(Method method) {
-
-        test = extent.createTest(method.getName());
+    public void setUp() {
 
         ChromeOptions options = new ChromeOptions();
 
@@ -51,31 +36,15 @@ public class BaseTest {
         driver.get(ConfigReader.get("baseUrl"));
     }
 
-    @AfterMethod
-    public void tearDown(ITestResult result) {
-
-        if (result.getStatus() == ITestResult.FAILURE) {
-
-            String screenshotPath =
-                    ScreenshotUtil.captureScreenshot(driver, result.getName());
-
-            test.fail(result.getThrowable());
-            test.addScreenCaptureFromPath(screenshotPath);
-
-        } else if (result.getStatus() == ITestResult.SUCCESS) {
-
-            test.pass("Test Passed");
-
-        }
+    @AfterMethod(alwaysRun = true)
+    public void tearDown() {
 
         if (driver != null) {
             driver.quit();
         }
     }
 
-    @AfterSuite
-    public void flushReport() {
-
-        extent.flush();
+    public WebDriver getDriver() {
+        return driver;
     }
 }
