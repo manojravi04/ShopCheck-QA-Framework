@@ -1,176 +1,81 @@
-# ShopCheckQA — E-Commerce Test Automation Framework
+# ShopCheckQA: E-Commerce Test Automation Framework
 
-ShopCheckQA is a Java-based QA automation framework designed to test critical workflows in an e-commerce application. It uses Selenium WebDriver, TestNG, Maven, and the Page Object Model to create reusable, maintainable, and readable automated tests.
+[![Tests](https://github.com/manojravi04/ShopCheck-QA-Framework/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/manojravi04/ShopCheck-QA-Framework/actions/workflows/tests.yml)
 
-The project focuses on practical QA engineering concepts such as test organization, browser setup, reusable page objects, assertions, regression testing, and failure investigation.
+UI and API test automation for an online store, written in Java with Selenium, TestNG and REST Assured. Every push runs the full suite in GitHub Actions and publishes the results.
 
-## Features
+**[View the latest test report](https://manojravi04.github.io/ShopCheck-QA-Framework/)**
 
-- Automated browser testing with Selenium WebDriver
-- Test execution and assertions with TestNG
-- Page Object Model for reusable page interactions
-- Centralized browser setup and teardown
-- Maven-based dependency management and test execution
-- Test coverage for common e-commerce workflows
-- Structure for reusable utilities and test data
-- Support for regression and functional testing
+![Test report listing each UI and API test with its result and duration](docs/report.png)
 
-## Test Scenarios
+## What is tested
 
-The framework is designed to cover workflows such as:
+The UI tests run against [SauceDemo](https://www.saucedemo.com/), a practice store. The API tests run against [DummyJSON](https://dummyjson.com/).
 
-- Opening and navigating the application
-- Searching and browsing for products
-- Viewing product information
-- Adding and removing products from the cart
-- Updating cart quantities
-- Validating cart totals and displayed information
-- Completing or validating checkout workflows
-- Handling invalid inputs and negative test cases
+| Area | Scenario |
+|---|---|
+| Login | Valid user reaches the product page |
+| Login | Wrong credentials show an error |
+| Checkout | Add an item, check the cart, enter details and complete the order |
+| Products API | Product list is returned |
+| Products API | Single product has an ID, title and price |
+| Products API | Unknown product returns 404 with a clear message |
 
-## Technology Stack
+## Technology
 
-- **Java** — Test implementation
-- **Selenium WebDriver** — Browser automation
-- **TestNG** — Test execution, assertions, and configuration
-- **Maven** — Dependency management and build automation
-- **Page Object Model** — Test architecture
-- **Git and GitHub** — Version control
+Java 17, Selenium WebDriver 4, TestNG, REST Assured, ExtentReports, Maven and GitHub Actions.
 
-## Project Structure
+## Running the tests
 
-```text
-shopcheck-qa-framework/
-├── src/
-│   └── test/
-│       ├── java/
-│       │   ├── base/
-│       │   │   └── BaseTest.java
-│       │   ├── pages/
-│       │   │   └── Page object classes
-│       │   ├── tests/
-│       │   │   └── Automated test classes
-│       │   └── utils/
-│       │       └── Reusable test utilities
-│       └── resources/
-│           └── Test configuration and data
-├── pom.xml
-├── testng.xml
-└── README.md
-```
-
-## Architecture
-
-ShopCheckQA follows the Page Object Model.
-
-Page classes contain locators and reusable browser interactions, while test classes contain test scenarios and assertions. Shared browser configuration is handled by the base test layer, reducing duplicated setup and teardown logic across the test suite.
-
-This separation makes the framework easier to maintain when application elements or workflows change.
-
-## Prerequisites
-
-Install the following before running the project:
-
-- Java Development Kit 17 or later
-- Apache Maven
-- Google Chrome
-- Git
-
-Verify the installations:
-
-```bash
-java --version
-mvn --version
-git --version
-```
-
-## Getting Started
-
-Clone the repository:
+You need JDK 17 or later, Maven and Google Chrome. Selenium downloads the matching driver itself.
 
 ```bash
 git clone https://github.com/manojravi04/ShopCheck-QA-Framework.git
 cd ShopCheck-QA-Framework
+mvn test
 ```
 
-Install dependencies:
+| Command | What it does |
+|---|---|
+| `mvn test` | Runs everything in `testng.xml` |
+| `mvn test -Dheadless=true` | Runs without opening a browser window |
+| `mvn test -Dtest=LoginTest` | Runs one test class |
 
-```bash
-mvn clean install -DskipTests
-```
+Any setting in `src/test/resources/config.properties` can be overridden with `-Dname=value`.
 
-Run the complete test suite:
+The report is written to `test-output/ExtentReport.html`, with a screenshot attached to each failed UI test.
 
-```bash
-mvn clean test
-```
-
-Run tests through the TestNG suite:
-
-```bash
-mvn test -DsuiteXmlFile=testng.xml
-```
-
-## Running an Individual Test
-
-An individual TestNG test class can be run through an IDE or with Maven:
-
-```bash
-mvn -Dtest=TestClassName test
-```
-
-Replace `TestClassName` with the name of the test class.
-
-## Test Design Principles
-
-The framework follows several maintainability practices:
-
-- Keep browser interactions inside page object classes
-- Keep assertions and test intent inside test classes
-- Avoid duplicating locators and setup logic
-- Give tests descriptive names based on expected behaviour
-- Keep tests independent whenever possible
-- Include both positive and negative scenarios
-- Use clear assertions that explain why a test failed
-
-## Test Results
-
-After running the Maven test suite, execution results are generated under:
+## Project structure
 
 ```text
-target/surefire-reports/
+.github/workflows/tests.yml   CI: run tests, publish report
+src/test/java/
+├── api/      API tests
+├── base/     Browser setup and teardown
+├── pages/    Page objects: locators and page actions
+├── tests/    UI tests: scenarios and assertions
+└── utils/    Config, waits, screenshots and reporting
+src/test/resources/config.properties
+testng.xml    Suite definition
 ```
 
-These reports contain test results, failures, and execution details that can be used when investigating failed tests.
+## Design decisions
 
-## Current Status
+**Page Object Model.** Locators and clicks live in `pages/`, assertions live in `tests/`. When the site changes, only the page class needs updating.
 
-ShopCheckQA is under active development. The current focus is establishing the core automation architecture and expanding coverage for essential e-commerce workflows.
+**Explicit waits only.** The checkout test used to fail most of the time. Every SauceDemo page has an element with the class `title`, so after opening the cart the test could read the previous page's title. The cart and product pages now wait for an element unique to them, and the implicit wait was removed so the two kinds of wait don't mix.
 
-## Planned Improvements
+**Reporting in a TestNG listener.** Reporting started in the UI base class, which left API tests out of the report. A listener covers every test and keeps the base class to browser setup.
 
-- Expand product search, cart, and checkout coverage
-- Add screenshots when tests fail
-- Add richer HTML test reporting
-- Introduce data-driven and parameterized testing
-- Add cross-browser execution
-- Add API test coverage
-- Run the test suite through GitHub Actions
-- Add parallel test execution
-- Improve configuration for local and CI environments
+**An API that works from CI.** The API tests first used FakeStoreAPI, which returns 403 to GitHub's servers. DummyJSON accepts them, and returns a real 404 for a missing product.
 
-## Skills Demonstrated
+## Planned improvements
 
-- UI test automation
-- Functional and regression testing
-- Selenium WebDriver
-- TestNG
-- Java
-- Maven
-- Page Object Model
-- Test-case design
-- Debugging and failure analysis
-- Git-based development
+- Data-driven login tests, including locked-out and empty users
+- Cart, sorting, required-field and order-total tests
+- Bug reports for the defects in SauceDemo's `problem_user` account
+- API schema validation
+- Parallel and cross-browser runs
 
 ## Author
 
