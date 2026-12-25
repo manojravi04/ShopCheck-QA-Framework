@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/manojravi04/ShopCheck-QA-Framework/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/manojravi04/ShopCheck-QA-Framework/actions/workflows/tests.yml)
 
-UI and API test automation for an online store, written in Java with Selenium, TestNG and REST Assured. Every push runs the full suite in GitHub Actions and publishes the results.
+UI and API test automation for an online store, written in Java with Selenium, TestNG and REST Assured. Every push runs the full suite on Chrome and Firefox in GitHub Actions, and the latest results are published.
 
 **[View the latest test report](https://manojravi04.github.io/ShopCheck-QA-Framework/)**
 
@@ -46,6 +46,7 @@ mvn test
 |---|---|
 | `mvn test` | Runs everything in `testng.xml` |
 | `mvn test -Dheadless=true` | Runs without opening a browser window |
+| `mvn test -Dbrowser=firefox` | Runs on Firefox instead of Chrome |
 | `mvn test -Dtest=LoginTest` | Runs one test class |
 
 Any setting in `src/test/resources/config.properties` can be overridden with `-Dname=value`.
@@ -74,15 +75,13 @@ testng.xml    Suite definition
 
 **Explicit waits only.** The checkout test used to fail most of the time. Every SauceDemo page has an element with the class `title`, so after opening the cart the test could read the previous page's title. The cart and product pages now wait for an element unique to them, and the implicit wait was removed so the two kinds of wait don't mix.
 
+**Parallel by class.** Four test classes run at once, which cut the suite from 63 to 32 seconds on my machine. Tests within a class run one after another, so each class can keep its browser in a simple field.
+
 **Known bugs keep the build green.** Each known-bug test asserts the correct behaviour and expects that assertion to fail. The build stays useful while the bugs exist, and goes red when one is fixed so its report can be closed.
 
 **Reporting in a TestNG listener.** Reporting started in the UI base class, which left API tests out of the report. A listener covers every test and keeps the base class to browser setup.
 
 **An API that works from CI.** The API tests first used FakeStoreAPI, which returns 403 to GitHub's servers. DummyJSON accepts them, and returns a real 404 for a missing product.
-
-## Planned improvements
-
-- Parallel and cross-browser runs
 
 ## Author
 
