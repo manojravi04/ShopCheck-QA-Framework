@@ -12,6 +12,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox]
     steps:
       - uses: actions/checkout@v7
 
@@ -22,7 +26,7 @@ jobs:
           cache: maven
 
       - name: Run UI and API tests
-        run: mvn -B test -Dheadless=true
+        run: mvn -B test -Dheadless=true -Dbrowser=${{ matrix.browser }}
 
       - name: Show failed tests on the run page
         if: failure()
@@ -34,15 +38,16 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: test-report
+          name: test-report-${{ matrix.browser }}
           path: test-output/
 
+      # The published report is the Chrome run; both are saved as artifacts.
       - name: Prepare report site
-        if: always() && github.ref == 'refs/heads/main'
+        if: always() && github.ref == 'refs/heads/main' && matrix.browser == 'chrome'
         run: cp test-output/ExtentReport.html test-output/index.html
 
       - uses: actions/upload-pages-artifact@v5
-        if: always() && github.ref == 'refs/heads/main'
+        if: always() && github.ref == 'refs/heads/main' && matrix.browser == 'chrome'
         with:
           path: test-output/
 
