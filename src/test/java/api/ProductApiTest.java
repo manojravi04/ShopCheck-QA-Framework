@@ -8,7 +8,7 @@ import static io.restassured.RestAssured.given;
 
 public class ProductApiTest {
 
-    private final String BASE_URL = "https://fakestoreapi.com";
+    private final String BASE_URL = "https://dummyjson.com";
 
     @Test
     public void getAllProductsTest() {
@@ -22,7 +22,7 @@ public class ProductApiTest {
                         .response();
 
         Assert.assertEquals(response.getStatusCode(), 200);
-        Assert.assertTrue(response.jsonPath().getList("$").size() > 0);
+        Assert.assertTrue(response.jsonPath().getList("products").size() > 0);
     }
 
     @Test
@@ -53,7 +53,7 @@ public class ProductApiTest {
                         .extract()
                         .response();
 
-        Assert.assertEquals(response.getStatusCode(), 200);
-        Assert.assertTrue(response.asString().equals("null") || response.asString().isEmpty());
+        Assert.assertEquals(response.getStatusCode(), 404);
+        Assert.assertEquals(response.jsonPath().getString("message"), "Product with id '999999' not found");
     }
 }
