@@ -5,6 +5,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import pages.InventoryPage;
+import pages.LoginPage;
 import utils.ConfigReader;
 
 import java.util.HashMap;
@@ -46,6 +48,11 @@ public class BaseTest {
         if (driver != null) {
             driver.quit();
         }
+    }
+
+    protected InventoryPage loginAs(String username) {
+        new LoginPage(driver).login(username, ConfigReader.get("password"));
+        return new InventoryPage(driver);
     }
 
     public WebDriver getDriver() {

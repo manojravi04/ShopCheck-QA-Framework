@@ -2,16 +2,15 @@
 <suite name="ShopCheck QA Test Suite">
 
     <test name="UI Regression Tests">
-        <classes>
-            <class name="tests.LoginTest"/>
-            <class name="tests.CheckoutTest"/>
-        </classes>
+        <packages>
+            <package name="tests"/>
+        </packages>
     </test>
 
     <test name="API Regression Tests">
-        <classes>
-            <class name="api.ProductApiTest"/>
-        </classes>
+        <packages>
+            <package name="api"/>
+        </packages>
     </test>
 
 </suite>

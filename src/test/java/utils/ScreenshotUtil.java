@@ -17,7 +17,7 @@ public class ScreenshotUtil {
     private static final String REPORT_DIR = "test-output";
 
     public static String captureScreenshot(WebDriver driver, String testName) {
-        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
+        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss_SSS"));
         String screenshotPath = "screenshots/" + testName + "_" + timestamp + ".png";
 
         try {

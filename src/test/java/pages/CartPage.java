@@ -2,15 +2,17 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import utils.WaitUtils;
+
+import java.util.List;
 
 public class CartPage {
     private WebDriver driver;
 
     private By cartTitle = By.className("title");
-    private By backpackItem = By.className("inventory_item_name");
+    private By itemNames = By.className("inventory_item_name");
     private By checkoutButton = By.id("checkout");
-    private By removeButton = By.id("remove-sauce-labs-backpack");
 
     public CartPage(WebDriver driver) {
         this.driver = driver;
@@ -22,11 +24,12 @@ public class CartPage {
         return WaitUtils.waitForElementVisible(driver, cartTitle).getText();
     }
 
-    public String getItemName() {
-        return WaitUtils.waitForElementVisible(driver, backpackItem).getText();
+    public List<String> getItemNames() {
+        return driver.findElements(itemNames).stream().map(WebElement::getText).toList();
     }
 
-    public void removeItem() {
+    public void removeItem(String productName) {
+        By removeButton = By.id("remove-" + productName.toLowerCase().replace(" ", "-"));
         WaitUtils.waitForElementClickable(driver, removeButton).click();
     }
 

@@ -15,7 +15,7 @@ public class ReportListener implements ITestListener, ISuiteListener {
 
     @Override
     public void onTestStart(ITestResult result) {
-        result.setAttribute(EXTENT_TEST, ExtentManager.getInstance().createTest(result.getName()));
+        result.setAttribute(EXTENT_TEST, ExtentManager.getInstance().createTest(displayName(result)));
     }
 
     @Override
@@ -47,6 +47,12 @@ public class ReportListener implements ITestListener, ISuiteListener {
     @Override
     public void onFinish(ISuite suite) {
         ExtentManager.getInstance().flush();
+    }
+
+    // Data-driven tests name the case in their first parameter.
+    private String displayName(ITestResult result) {
+        Object[] parameters = result.getParameters();
+        return parameters.length == 0 ? result.getName() : result.getName() + " [" + parameters[0] + "]";
     }
 
     private ExtentTest reportFor(ITestResult result) {
